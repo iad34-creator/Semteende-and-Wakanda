@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semteende and Wakanda</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* VOICE everyday learning, a small museum show: calm, confident, readable
+   IDEA a gallery exhibit in rooms, each object with a wall placard, under indigo-dyed Fulani cloth colours
+   PICTURE Warrior Falls as a scene: the chasm and waterfall with the tribes lining the cliffs, watching
+   COLOUR white ground, indigo fields, sand support, bead-red accent for semteende
+   TYPE Archivo for wall lettering + Literata for placard text
+   LAYOUT indigo hero band with title across the top and the falls full-width beneath; rooms as full-width bands; phone stacks title, picture, nav */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#12142b);--ink:light-dark(#17193a,#eceaf6);--soft:light-dark(#4b4d6b,#b9b8d2);--ind:light-dark(#252a72,#1c2160);--ind2:light-dark(#3a40a0,#2c3290);--sand:light-dark(#efe1c4,#2a2c4d);--sandink:light-dark(#5a4a28,#e8d3a8);--red:light-dark(#c63d22,#ff7a5c);--card:light-dark(#ffffff,#1b1d3a);--line:light-dark(#dcd8e8,#33365c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Literata',Georgia,serif;overflow-x:clip}
+h1,h2,h3,.nav a,.tag,.btn,.lab{font-family:'Archivo',Arial,sans-serif}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--ind);color:#f4f1ff;padding-bottom:0}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:#d9d6f4}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.byline{font-family:'Archivo',Arial,sans-serif;font-weight:600;font-size:17px;color:#e6c58a;margin:6px 0 0}
+.qbox{border-left:3px solid #e6c58a;padding:4px 0 4px 18px;color:#efeaff;font-style:italic}
+.scene{position:relative;height:clamp(260px,34vw,420px);margin-top:28px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{background:var(--ind);color:#cfcbef;font-size:15px;padding:12px max(5vw,16px) 22px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--sand);outline:none}
+.room-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start;margin-bottom:28px}
+.room-head .intro{color:var(--soft)}
+.roomno{font-family:'Archivo',Arial,sans-serif;font-weight:700;color:var(--red);font-size:16px;margin-bottom:6px}
+.virtues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.v b{display:block;font-style:italic;font-size:22px;font-weight:600}
+.v span{color:var(--soft);font-size:15px}
+.v.key{background:var(--red);border-color:var(--red);color:#fff}
+.v.key span{color:#ffe8e1}
+.facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.facet{border-top:3px solid var(--ind2);padding-top:14px}
+.alt{background:var(--sand)}
+.alt .intro{color:var(--sandink)}
+.walls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.wall h3.wh{font-size:24px;margin-bottom:14px}
+.obj{background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:14px;border:1px solid var(--line)}
+.obj .tag{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.obj .read{border-left:3px solid var(--red);padding-left:12px;margin:10px 0 0;font-size:16px}
+.obj .read em{font-style:normal;font-family:'Archivo',Arial,sans-serif;font-weight:700;color:var(--red);font-size:14px;display:block}
+.quote{font-size:clamp(20px,2.2vw,26px);font-style:italic;line-height:1.35;max-width:46ch;margin:24px 0 8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.btn{font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ind2);background:transparent;color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ind2);color:#fff}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.src .lab{font-size:13px;font-weight:700;color:var(--red);margin-bottom:4px}
+.src .cite{font-size:14px;color:var(--soft);margin:0 0 10px;overflow-wrap:anywhere}
+.src .cite a{color:var(--ink)}
+.src p{font-size:16px}
+.src .gave{font-size:16px;margin:0}
+.src .gave b{font-family:'Archivo',Arial,sans-serif;font-size:14px}
+.lens{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.cmp{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.row h3{margin:0}
+.row .txt{transition:opacity .35s ease}
+.row .who{font-family:'Archivo',Arial,sans-serif;font-size:13px;font-weight:700;color:var(--soft);display:block;margin-bottom:4px}
+.lensname{font-weight:700;font-family:'Archivo',Arial,sans-serif}
+.close{background:var(--ind);color:#f4f1ff}
+.close .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.close h3{color:#e6c58a}
+.close p{color:#dcd9f5}
+footer{background:var(--ind);color:#b8b4e0;font-size:14px;padding:18px max(5vw,16px) 28px;border-top:1px solid #3a40a0}
+@media(max-width:900px){.hero-top,.room-head{grid-template-columns:minmax(0,1fr);gap:18px}.close .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.walls,.srcs{grid-template-columns:minmax(0,1fr)}.facets{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:520px){.virtues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.row .txt{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap hero-top">
+<div>
+<h1>Semteende and the throne of Wakanda</h1>
+<p class="lede">A digital exhibit reading T’Challa and Killmonger in <i>Black Panther</i> through pulaaku, the Fulani idea of what makes a full person.</p>
+<p class="byline">By Isabella Diallo · African Mythology</p>
+</div>
+<p class="qbox">What does semteende, the Fulani principle of shame and reserve, help us understand about who should rule Wakanda? Does it confirm T’Challa’s place as king, or challenge it?</p>
+</div>
+<div class="wrap scene" aria-hidden="true"><svg id="falls" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice"></svg></div>
+</header>
+<p class="cap">Warrior Falls, drawn as a stage: the tribes line the cliffs to watch. In this exhibit, being watched by the community is the whole point.</p>
+
+<nav class="nav" aria-label="Exhibit rooms">
+<a href="#studying">1 · What I’m studying</a>
+<a href="#learned">2 · What I learned</a>
+<a href="#sources">3 · Sources</a>
+<a href="#differently">4 · Seeing differently</a>
+<a href="#conclusion">5 · Conclusion</a>
+</nav>
+
+<section class="band" id="studying">
+<div class="wrap">
+<div class="room-head">
+<div><p class="roomno">Room 1</p><h2>What I’m studying: pulaaku and semteende</h2></div>
+<div class="intro"><p>Pulaaku is the set of virtues the Fulani use to describe a proper person. Paul Riesman, who lived with the Jelgobe Fulani, found that they see freedom as self-mastery: a free person does not let hunger, fear, anger or desire show or take control. A person fit to lead others is one who first rules himself.</p><p>I focus on one virtue, semteende, and use it to read the two men who fight for Wakanda’s throne.</p></div>
+</div>
+<div class="virtues">
+<div class="v key"><b>semteende</b><span>Modesty, reserve, shame. The lens of this exhibit.</span></div>
+<div class="v"><b>munyal</b><span>Patience and fortitude</span></div>
+<div class="v"><b>endam</b><span>Compassion and kindness</span></div>
+<div class="v"><b>ngorgu</b><span>Bravery</span></div>
+<div class="v"><b>hakkiilo</b><span>Care and forethought</span></div>
+<div class="v"><b>neddaaku</b><span>Dignity and self-respect</span></div>
+</div>
+<div class="facets">
+<div class="facet"><h3>It is reserve</h3><p>Holding back force and strong emotion, even when you could use them.</p></div>
+<div class="facet"><h3>It needs witnesses</h3><p>Shame only works when someone is watching. The community keeps restraint alive, not willpower alone.</p></div>
+<div class="facet"><h3>It is taught</h3><p>Children learn it by growing up among people who model it and hold them to it.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="learned">
+<div class="wrap">
+<div class="room-head">
+<div><p class="roomno">Room 2</p><h2>What I learned: two claimants, one lesson</h2></div>
+<div class="intro"><p>The Fulani teach pulaaku through stories, and <i>Black Panther</i> works like one of those teaching tales: two rivals for one throne, showing which kind of person a community should follow. Each object below is a scene, with its reading through semteende.</p></div>
+</div>
+<div class="walls">
+<div class="wall">
+<h3 class="wh">T’Challa: restraint in front of the community</h3>
+<div class="obj"><p class="tag">Object 1 · Challenge day</p><h3>He gives up his power before he fights</h3><p>The Panther’s strength is taken away, and he faces M’Baku before every tribe.</p><p class="read"><em>Through semteende</em>He puts himself under the community’s judgment instead of above it.</p></div>
+<div class="obj"><p class="tag">Object 2 · The edge of the falls</p><h3>He asks M’Baku to yield</h3><p>Pinning M’Baku, he urges him to give up because his people need him, and spares his life.</p><p class="read"><em>Through semteende</em>He holds back his own force so another man can yield with dignity. No needless killing, no public humiliation.</p></div>
+<div class="obj"><p class="tag">Object 3 · The ancestral plane</p><h3>He tells his father he was wrong</h3><p>T’Challa faces what T’Chaka did to N’Jobu and the son he left behind.</p><p class="read"><em>Through semteende</em>Owning a wrong done in his family’s name is shame working as it should, and part of what makes him the better leader.</p></div>
+</div>
+<div class="wall">
+<h3 class="wh">Killmonger: power with no reserve</h3>
+<div class="obj"><p class="tag">Object 4 · The scars</p><h3>A mark for every kill, worn openly</h3><p>He fights bare-chested to show them. In class we discussed scars as an honor because they show what someone survived.</p><p class="read"><em>Through semteende</em>His scars record killing, often needless, not survival. Pulaaku asks a person to hide violence; he displays it.</p></div>
+<div class="obj"><p class="tag">Object 5 · The second challenge</p><h3>No chance to yield, no waiting for the tribes</h3><p>He says the whole country need not be present, then throws T’Challa over the falls.</p><p class="read"><em>Through semteende</em>Refusing the audience is refusing the judgment that restraint depends on.</p></div>
+<div class="obj"><p class="tag">Object 6 · The garden</p><h3>He orders the Heart-Shaped Herb burned</h3><p>When the keeper refuses, he chokes her.</p><p class="read"><em>Through semteende</em>A king who answers only to his own will has cut himself off from the people he should answer to.</p></div>
+</div>
+</div>
+<p class="quote">“Bury me in the ocean with my ancestors who jumped from the ships, ’cause they knew death was better than bondage.”</p>
+<p style="color:var(--sandink)">Killmonger’s last words still show no reserve, but for the first time the film explains it. His anger has a history.</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<div class="room-head">
+<div><p class="roomno">Room 3</p><h2>The sources that taught me</h2></div>
+<div class="intro"><p>Ten sources built this reading: Fulani ethnography to define the lens, film scholarship to test it on the scenes, and critical voices to keep me from simply agreeing with the film.</p></div>
+</div>
+<div class="filters" role="group" aria-label="Filter sources">
+<button class="btn" data-f="all" aria-pressed="true">All</button>
+<button class="btn" data-f="Fulani framework" aria-pressed="false">Fulani framework</button>
+<button class="btn" data-f="Film scholarship" aria-pressed="false">Film scholarship</button>
+<button class="btn" data-f="Critical voices" aria-pressed="false">Critical voices</button>
+</div>
+<div class="srcs" id="srcs"></div>
+</div>
+</section>
+
+<section class="band alt" id="differently">
+<div class="wrap">
+<div class="room-head">
+<div><p class="roomno">Room 4</p><h2>What this framework helps me see differently</h2></div>
+<div class="intro"><p>Most writing on the film explains these moments through Western models: Burke’s conservatism, Campbell’s hero, Homer, toxic versus heroic masculinity. Switch the lens to see how the same scenes change when read through semteende.</p></div>
+</div>
+<div class="lens" role="group" aria-label="Choose a lens">
+<button class="btn" data-l="w" aria-pressed="false">Western lens</button>
+<button class="btn" data-l="s" aria-pressed="true">Semteende lens</button>
+</div>
+<div class="cmp" id="cmp"></div>
+</div>
+</section>
+
+<section class="band close" id="conclusion">
+<div class="wrap">
+<p class="roomno" style="color:#e6c58a">Room 5</p>
+<h2>A king’s authority answers to something larger than his own will</h2>
+<div class="cols">
+<div><h3>Semteende confirms T’Challa</h3><p>He accepts restraint and judgment in front of his community. Killmonger refuses both. By Fulani standards, that is why the film makes T’Challa the rightful king.</p></div>
+<div><h3>But it also exposes the film</h3><p>Semteende is taught, and Wakanda abandoned Killmonger in Oakland. The film punishes him for lacking what it never gave him, and its ending may move the watching community from Wakanda to the West.</p></div>
+<div><h3>African futurism</h3><p>The film imagines a future from African sources, with Fulani music, hairstyles and dress and Igbo masks, ties that future back to slavery, and shows the West without making it the center.</p></div>
+</div>
+</div>
+</section>
+<footer>A digital exhibit by Isabella Diallo for African Mythology. Film scenes are described, not reproduced; full citations are in Room 3.</footer>
+
+<script>
+{
+const S=[
+{g:"Fulani framework",t:"Gender in Fulani Proverbs",c:["Baldi, Sergio, and Rudolf Leger. “Gender in Fulani Proverbs.” ","Ethnologia Actualis"," 18, no. 1 (2018): 8–16."],u:"https://doi.org/10.2478/eas-2018-0007",d:"Organizes about 1,800 Fulani proverbs from northeastern Nigeria under pulaaku’s virtues, using Riesman’s list. One semteende proverb says a woman who says she is sorry will never lack a man: modesty and good behaviour open all doors.",m:"T’Challa shows reserve by offering his opponents, Killmonger included, the chance to surrender; Killmonger kills first and uses those lives as proof of his ability. Because most proverbs about patience and self-control are aimed at women, I ask whether the film gives its male king virtues Fulani tradition usually expects of women."},
+{g:"Film scholarship",t:"Challenge Day: Tradition and Revolution in Wakanda",c:["Boudreaux, Armond. “Challenge Day: Tradition and Revolution in Wakanda.” In ","Black Panther and Philosophy: What Can Wakanda Offer the World?",", edited by Edwardo Pérez and Timothy E. Brown, 5–13. Hoboken, NJ: Wiley-Blackwell, 2022."],d:"Uses Edmund Burke’s conservatism to argue that ritual holds Wakanda together and that Killmonger’s revolution fails because it rejects all custom. Burke objects not to change but to the unnatural way revolution forces it.",m:"Scene evidence I reread through semteende: T’Challa giving up the Panther’s power, Killmonger saying the whole country need not be present, the burned herb garden, M’Baku yielding instead of starting a civil war. Each is about whether a leader accepts being watched and judged by the community."},
+{g:"Film scholarship",t:"The Afterlife of Erik Killmonger in African Philosophy",c:["Dottin, Paul A. “The Afterlife of Erik Killmonger in African Philosophy.” In ","Black Panther and Philosophy: What Can Wakanda Offer the World?",", edited by Edwardo Pérez and Timothy E. Brown, 132–51. Hoboken, NJ: Wiley-Blackwell, 2022."],d:"Praises the film’s “conceptual decolonization” (Kwasi Wiredu’s term) and uses Akan and Yoruba philosophy to ask who Killmonger is and whether he could become an ancestor. Ancestors must uphold rules that don’t depend on their own wishes, a limit Killmonger could not accept.",m:"Pulaaku is not an isolated case: Akan and Yoruba thought also measure a person by obligation to community. Killmonger’s problem isn’t a weak self but one cut off from any community that could judge him, and Wakanda’s abandonment helped cause it, so he isn’t a simple villain."},
+{g:"Fulani framework",t:"‘Fulbe-ness’ in Fulbe Oral Literature of Cameroon",c:["Eguchi, Paul K. “‘Fulbe-ness’ in Fulbe Oral Literature of Cameroon.” In ","Unity and Diversity of a People: The Search for Fulbe Identity",", edited by Paul K. Eguchi and Victor Azarya, 181–200. Senri Ethnological Studies 35. Osaka: National Museum of Ethnology, 1993."],d:"Examines how Fulbe tales and other oral genres from northern Cameroon express what it means to be properly Fulbe, including pulaaku.",m:"My method. The Fulani teach pulaaku through stories, so I read the film as a myth that teaches personhood, with T’Challa and Killmonger as a teaching pair of rivals for one throne."},
+{g:"Film scholarship",t:"‘Show Them Who You Are!’",c:["Gearhart, Grant. “‘Show Them Who You Are!’: Ritual Combat and Masculine Identities in Ryan Coogler’s Black Panther.” ","Journal of Men’s Studies"," 32, no. 2 (2023): 259–75."],u:"https://doi.org/10.1177/10608265231210789",d:"Argues the two Warrior Falls fights separate heroic from toxic masculinity as public tests: T’Challa spares M’Baku, loses when the crowd is gone, and Killmonger’s scars mark his aloneness and lack of communal initiation.",m:"The closest scholarship to my question. I give his Western readings a Fulani logic, and depart from him twice: Killmonger is a product of Wakanda’s abandonment, not a “prototypical bad guy,” and the real difference between the men is whether force answers to the community watching."},
+{g:"Fulani framework",t:"The Bush Is Sweet",c:["Loftsdóttir, Kristín. ","The Bush Is Sweet: Identity, Power and Development among WoDaaBe Fulani in Niger",". Uppsala: Nordiska Afrikainstitutet, 2008."],d:"An ethnography of the WoDaaBe, pastoral Fulani in Niger, showing identity negotiated under development programs, markets and tourism, including dances performed for foreign audiences.",m:"Semteende is an ideal real communities interpret, not a fixed checklist. Her account of identity performed for outsiders raises a question about the film’s ending: does T’Challa’s restraint come from within Wakanda, or is it shaped for an outside audience?"},
+{g:"Critical voices",t:"Wakanda as a Conditional African Utopia",c:["Machado-Jiménez, Almudena. “Wakanda as a Conditional African Utopia: Analysing Black Panther’s Excursion (in)to Neoliberal Intergalactic Futures.” ","Africanías: Revista de Literaturas"," 3 (2025): e102813."],u:"https://doi.org/10.5209/afri.102813",d:"Argues the hopeful ending, with T’Challa sharing Wakanda’s technology, fits neoliberal interventionist politics, and that Wakanda’s status as a utopia depends on how Western countries see it.",m:"Shame is about being seen, so who is watching matters. The UN speech and outreach center may aim T’Challa’s restraint at the West instead of at Wakanda. This sets up my conclusion."},
+{g:"Fulani framework",t:"First Find Your Child a Good Mother",c:["Riesman, Paul. ","First Find Your Child a Good Mother: The Construction of Self in Two African Communities",". New Brunswick, NJ: Rutgers University Press, 1992."],d:"Compares how Fulani families and their Riimaybe neighbors raise children, arguing that the self is built through upbringing, not born whole.",m:"Semteende is taught. Killmonger, left in Oakland, was denied the community that would have taught it, which lets us sympathize with him. T’Challa telling his father he was wrong is shame at work, owning a wrong done in his family’s name."},
+{g:"Fulani framework",t:"Freedom in Fulani Social Life",c:["Riesman, Paul. ","Freedom in Fulani Social Life: An Introspective Ethnography",". Translated by Martha Fuller. Chicago: University of Chicago Press, 1977."],d:"Based on Riesman’s time with the Jelgobe Fulani of present-day Burkina Faso. Describes pulaaku through virtues including semteende, munyal and hakkille, treats freedom as self-mastery, and links a lack of semteende with low status.",m:"My definitions and my test for leadership: a person fit to lead others first rules himself. The link between shamelessness and outsider status also explains why Wakandans read the American-raised Killmonger as an outsider."},
+{g:"Critical voices",t:"‘You Act Like a Th’owed Away Child’",c:["Washington, Salim. “‘You Act Like a Th’owed Away Child’: Black Panther, Killmonger, and Pan-Africanist African-American Identity.” ","Image & Text",", no. 33 (2019): 117–43."],u:"https://doi.org/10.17159/2617-3255/2018/n33a6",d:"Reads Killmonger as a figure for African American anger at being cut off from Africa, and criticizes the film for romanticizing a monarchy whose traditions can be unfair to ordinary people, especially women.",m:"My main counterargument: who does the standard of restraint serve? It lets me conclude that semteende explains the film’s judgment of the two men without my simply endorsing it."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const box=document.getElementById('srcs');
+const show=f=>{box.innerHTML=S.filter(s=>f==='all'||s.g===f).map(s=>`<article class="src"><p class="lab">${esc(s.g)}</p><h3>${esc(s.t)}</h3><p class="cite">${esc(s.c[0])}<i>${esc(s.c[1])}</i>${esc(s.c[2])}${s.u?` <a href="${esc(s.u)}">${esc(s.u)}</a>`:''}</p><p>${esc(s.d)}</p><p class="gave"><b>What it gave me:</b> ${esc(s.m)}</p></article>`).join('')};
+show('all');
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.f)}));
+
+const C=[
+{m:"T’Challa spares M’Baku",w:["Gearhart","Mercy: the hero grows past revenge and proves himself a good man."],s:["Semteende","Shame used as social restraint: he protects another man’s dignity so M’Baku can yield in front of his people."]},
+{m:"T’Challa loses the second fight",w:["Gearhart","He has lost the crowd’s support and the energy it gave him."],s:["Semteende","Restraint is relational. Without the watching community, the thing that sustains a king is gone."]},
+{m:"Killmonger’s scars",w:["Gearhart","A symbol of loneliness and a missing initiation."],s:["Semteende","A display. Pulaaku hides violence, and taking a life is partly shameful; he wears it as a boast."]},
+{m:"Burning the herb",w:["Boudreaux, after Burke","Revolution destroying the inherited customs that hold a society together."],s:["Semteende","A refusal of judgment: he accepts no authority but his own will."]},
+{m:"Killmonger himself",w:["Gearhart","The prototypical bad guy."],s:["Semteende","A man denied the community that teaches restraint, then judged for not having it."]}];
+const cmp=document.getElementById('cmp');
+let lens='s';
+const draw=()=>{cmp.innerHTML=C.map(r=>{const x=r[lens];return `<div class="row"><h3>${esc(r.m)}</h3><div class="txt"><span class="who">${esc(x[0])}</span>${esc(x[1])}</div></div>`}).join('')};
+draw();
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{lens=b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));cmp.querySelectorAll('.txt').forEach(t=>t.style.opacity=0);setTimeout(()=>{draw()},180)}));
+
+const svg=document.getElementById('falls');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let crowd='';
+const ledge=(x0,x1,yAt,col)=>{let o='';for(let x=x0;x<x1;x+=14+rnd()*6){const y=yAt(x),h=16+rnd()*10;o+=`<g fill="${col}"><circle cx="${x}" cy="${y-h-5}" r="5"/><path d="M${x-6} ${y} Q${x-6} ${y-h} ${x} ${y-h} Q${x+6} ${y-h} ${x+6} ${y}Z"/></g>`}return o};
+crowd+=ledge(30,430,x=>172+x*0.085,'#e6c58a');
+crowd+=ledge(780,1180,x=>153+(1200-x)*0.15,'#e6c58a');
+crowd+=ledge(60,400,x=>252+x*0.075,'#c63d22');
+crowd+=ledge(810,1170,x=>242+(1200-x)*0.12,'#c63d22');
+svg.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f358a"/><stop offset="1" stop-color="#4a51b5"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3ff"/><stop offset="1" stop-color="#8fb3f0"/></linearGradient><linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b70d6"/><stop offset="1" stop-color="#1e2466"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<path d="M0 140 L460 170 L470 420 L0 420Z" fill="#323a96" opacity=".55"/>
+<path d="M740 170 L1200 120 L1200 420 L730 420Z" fill="#323a96" opacity=".55"/>
+<rect x="520" y="60" width="160" height="360" fill="url(#water)"/>
+<g stroke="#ffffff" stroke-opacity=".55" stroke-width="3">${Array.from({length:14},(_,i)=>`<line x1="${528+i*11}" y1="70" x2="${528+i*11}" y2="${300+rnd()*80}"/>`).join('')}</g>
+<path d="M0 170 Q240 190 460 210 L500 420 L0 420Z" fill="#1d2263"/>
+<path d="M0 170 Q240 190 460 210 L466 222 Q240 202 0 182Z" fill="#6a72d0"/>
+<path d="M1200 150 Q960 180 740 220 L700 420 L1200 420Z" fill="#1d2263"/>
+<path d="M1200 150 Q960 180 740 220 L734 232 Q960 192 1200 162Z" fill="#6a72d0"/>
+<path d="M0 250 Q220 262 420 282 L440 420 L0 420Z" fill="#161a52"/>
+<path d="M1200 240 Q1000 262 780 292 L760 420 L1200 420Z" fill="#161a52"/>
+<ellipse cx="600" cy="400" rx="230" ry="44" fill="url(#pool)"/>
+<ellipse cx="600" cy="372" rx="120" ry="16" fill="#ffffff" opacity=".35"/>
+${crowd}`;
+}
+</script>
+</body>
+</html>
